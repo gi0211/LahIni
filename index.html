@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width,
+        initial-scale=1.0,
+        maximum-scale=1.0,
+        viewport-fit=cover,
+        user-scalable=no">
+
+    <meta name="theme-color" content="#f6c9d4">
+
+    <title>Happy Birthday Dian Elsa 🎀</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        :root {
+            --blush-1: #fff1ee;
+            --blush-2: #ffe1e6;
+            --rose: #f5b8c4;
+            --rose-deep: #e191a3;
+            --mauve: #b56c7d;
+            --plum: #6e3f4d;
+            --plum-soft: #8a5566;
+            --cream: #fffaf7;
+            --gold: #e8b789;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+
+            font-family: 'Quicksand', sans-serif;
+
+            color: var(--plum);
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 12% 18%, rgba(245, 184, 196, .55), transparent 40%),
+                radial-gradient(circle at 88% 12%, rgba(232, 183, 137, .28), transparent 42%),
+                radial-gradient(circle at 80% 85%, rgba(224, 158, 175, .45), transparent 45%),
+                linear-gradient(160deg, #fff6f3, #ffe9ee 45%, #ffdce4 100%);
+
+            background-size: 200% 200%;
+
+            animation: backgroundMove 18s ease infinite;
+
+            position: relative;
+        }
+
+
+        /* ===============================
+           BACKGROUND
+        =============================== */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: .5;
+        }
+
+        .glow-1 {
+            background: #ffc9d4;
+            top: -110px;
+            left: -90px;
+            animation: glowMove1 10s ease-in-out infinite alternate;
+        }
+
+        .glow-2 {
+            background: #f2a5b8;
+            right: -110px;
+            top: 28%;
+            animation: glowMove2 12s ease-in-out infinite alternate;
+        }
+
+        .glow-3 {
+            background: #f6d3a8;
+            bottom: -140px;
+            left: 25%;
+            animation: glowMove3 11s ease-in-out infinite alternate;
+        }
+
+
+        /* ===============================
+           SOFT PETALS (signature motion)
+        =============================== */
+
+        .petals {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .petal {
+            position: absolute;
+            top: -8%;
+            width: 14px;
+            height: 14px;
+            background: linear-gradient(135deg, #ffd3dc, #f2a9bb);
+            border-radius: 60% 0 60% 0;
+            opacity: 0;
+            animation: petalFall linear infinite;
+        }
+
+        .petal:nth-child(1) { left: 6%;  width: 10px; height: 10px; animation-duration: 13s; animation-delay: 0s; }
+        .petal:nth-child(2) { left: 22%; width: 15px; height: 15px; animation-duration: 16s; animation-delay: 2s; }
+        .petal:nth-child(3) { left: 40%; width: 9px;  height: 9px;  animation-duration: 12s; animation-delay: 4s; }
+        .petal:nth-child(4) { left: 58%; width: 13px; height: 13px; animation-duration: 15s; animation-delay: 1s; }
+        .petal:nth-child(5) { left: 74%; width: 11px; height: 11px; animation-duration: 14s; animation-delay: 3s; }
+        .petal:nth-child(6) { left: 90%; width: 16px; height: 16px; animation-duration: 17s; animation-delay: 5s; }
+
+
+        /* ===============================
+           CONTAINER
+        =============================== */
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: min(92%, 620px);
+            min-height: 100vh;
+            min-height: 100dvh;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding:
+                max(24px, env(safe-area-inset-top))
+                18px
+                max(24px, env(safe-area-inset-bottom));
+        }
+
+
+        /* ===============================
+           CARD
+        =============================== */
+
+        .card {
+            width: 100%;
+            padding: 42px 30px;
+            border-radius: 34px;
+
+            background: rgba(255, 250, 248, .55);
+            border: 1px solid rgba(255, 255, 255, .6);
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 30px 60px rgba(198, 121, 143, .22),
+                inset 0 1px rgba(255, 255, 255, .7);
+
+            position: relative;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border: 1px dashed rgba(224, 158, 175, .35);
+            border-radius: 26px;
+            pointer-events: none;
+        }
+
+
+        /* ===============================
+           RIBBON / ICON
+        =============================== */
+
+        .birthday-icon {
+            font-size: 46px;
+            margin-bottom: 6px;
+            display: inline-block;
+            animation: iconSway 3.2s ease-in-out infinite;
+        }
+
+
+        /* ===============================
+           SUBTITLE
+        =============================== */
+
+        .subtitle {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-size: 13px;
+            letter-spacing: .5px;
+            color: var(--mauve);
+            margin-bottom: 14px;
+        }
+
+
+        /* ===============================
+           TITLE
+        =============================== */
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: clamp(2rem, 8vw, 3rem);
+            line-height: 1.05;
+            color: var(--plum);
+            letter-spacing: -.5px;
+        }
+
+        h1 span {
+            position: relative;
+            display: block;
+            margin-top: 6px;
+            font-style: italic;
+            font-weight: 500;
+            font-size: clamp(2.6rem, 11vw, 4.2rem);
+            background: linear-gradient(90deg, var(--rose-deep), var(--gold), var(--rose-deep));
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 6s linear infinite;
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* efek sedikit "berkilau" saat nama disentuh */
+        h1 span.touched {
+            animation: textShine 6s linear infinite, nameTap .5s ease;
+        }
+
+        @keyframes nameTap {
+            0%   { transform: scale(1); }
+            35%  { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        .name-sparkle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 14px;
+            opacity: 0;
+            z-index: 20;
+            animation: nameSparklePop .9s ease-out forwards;
+        }
+
+        @keyframes nameSparklePop {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(.5) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--sx), var(--sy)) scale(1.2) rotate(180deg);
+            }
+        }
+
+
+        /* ===============================
+           DIVIDER
+        =============================== */
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .divider span {
+            width: 50px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(181, 108, 125, .45));
+        }
+
+        .divider span:last-child {
+            background: linear-gradient(90deg, rgba(181, 108, 125, .45), transparent);
+        }
+
+        .divider .mark {
+            width: auto;
+            height: auto;
+            background: none;
+            color: var(--rose-deep);
+            font-size: 12px;
+        }
+
+
+        /* ===============================
+           GREETING
+        =============================== */
+
+        .greeting {
+            width: 100%;
+            font-family: 'Fraunces', serif;
+            font-size: clamp(15px, 4.2vw, 19px);
+            font-weight: 500;
+            line-height: 1.6;
+            color: var(--plum-soft);
+            margin-bottom: 10px;
+        }
+
+        .message {
+            max-width: 460px;
+            margin: 0 auto 26px;
+            font-size: 13.5px;
+            line-height: 1.75;
+            color: rgba(110, 63, 77, .72);
+        }
+
+
+        /* ===============================
+           BUTTON
+        =============================== */
+
+        .cta-button {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: min(92%, 300px);
+            min-height: 52px;
+            padding: 14px 24px;
+
+            border: none;
+            border-radius: 50px;
+
+            color: #fff6f2;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            cursor: pointer;
+
+            background: linear-gradient(135deg, var(--rose-deep), var(--mauve));
+
+            box-shadow: 0 14px 28px rgba(217, 116, 140, .38);
+
+            transition: transform .25s ease, box-shadow .25s ease;
+
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .cta-button:active {
+            transform: scale(.96);
+            box-shadow: 0 8px 18px rgba(217, 116, 140, .32);
+        }
+
+        .button-icon {
+            font-size: 17px;
+            animation: giftShake 2.2s ease-in-out infinite;
+        }
+
+        .hint {
+            margin-top: 20px;
+            font-size: 11px;
+            color: rgba(110, 63, 77, .45);
+        }
+
+
+        /* ===============================
+           MUSIC INDICATOR
+        =============================== */
+
+        .music-status {
+            position: fixed;
+            right: 16px;
+            bottom: max(16px, env(safe-area-inset-bottom));
+            z-index: 100;
+            display: none;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 13px;
+            border-radius: 30px;
+
+            background: rgba(255, 245, 248, .8);
+            border: 1px solid rgba(224, 158, 175, .3);
+            backdrop-filter: blur(10px);
+
+            color: var(--mauve);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+        }
+
+        .music-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--rose-deep);
+            animation: musicPulse 1s ease-in-out infinite alternate;
+        }
+
+
+        /* ===============================
+           CONFETTI (saat klik tombol masuk)
+        =============================== */
+
+        .confetti-piece {
+            position: fixed;
+            top: -20px;
+            z-index: 250;
+            pointer-events: none;
+            border-radius: 2px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: .2;
+            }
+        }
+
+
+        /* ===============================
+           ANIMATIONS
+        =============================== */
+
+        @keyframes musicPulse {
+            from { opacity: .35; transform: scale(.8); }
+            to   { opacity: 1;   transform: scale(1.2); }
+        }
+
+        @keyframes backgroundMove {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes iconSway {
+            0%, 100% { transform: rotate(-4deg) translateY(0); }
+            50%      { transform: rotate(4deg) translateY(-6px); }
+        }
+
+        @keyframes textShine {
+            0%   { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: .6; }
+            90% { opacity: .5; }
+            100% {
+                transform: translateY(112vh) translateX(30px) rotate(200deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes glowMove1 {
+            from { transform: translate(0,0); }
+            to   { transform: translate(90px,90px); }
+        }
+
+        @keyframes glowMove2 {
+            from { transform: translate(0,0); }
+            to   { transform: translate(-90px,-70px); }
+        }
+
+        @keyframes glowMove3 {
+            from { transform: translate(0,0); }
+            to   { transform: translate(70px,-90px); }
+        }
+
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(0); }
+            25%      { transform: rotate(-8deg); }
+            75%      { transform: rotate(8deg); }
+        }
+
+
+        /* ===============================
+           MOBILE / ANDROID TUNING
+        =============================== */
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 100%;
+                padding: 18px 14px;
+            }
+
+            .card {
+                padding: 34px 20px;
+                border-radius: 28px;
+            }
+
+            .card::before {
+                inset: 8px;
+                border-radius: 22px;
+            }
+
+            .birthday-icon {
+                font-size: 40px;
+            }
+
+            .subtitle {
+                font-size: 11px;
+            }
+
+            .divider span {
+                width: 34px;
+            }
+
+            .message {
+                width: 96%;
+                font-size: 12px;
+            }
+
+            .cta-button {
+                width: 100%;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .card { padding: 26px 20px; }
+            .birthday-icon { font-size: 34px; margin-bottom: 2px; }
+            .message { margin-bottom: 18px; }
+            .hint { margin-top: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- BACKGROUND -->
+
+    <div class="background">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+
+    <!-- PETALS -->
+
+    <div class="petals">
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+        <span class="petal"></span>
+    </div>
+
+
+    <!-- MUSIC -->
+
+    <audio id="birthdayMusic" preload="auto" loop>
+        <source src="./birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-status" id="musicStatus">
+        <span class="music-dot"></span>
+        <span>Sedang memutar musik</span>
+    </div>
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+        <div class="card">
+
+            <div class="birthday-icon">🎀</div>
+
+            <div class="subtitle">untuk seseorang yang spesial</div>
+
+            <h1>
+                Selamat Ulang Tahun
+                <span id="nameSpan">Dian Elsa</span>
+            </h1>
+
+            <div class="divider">
+                <span></span>
+                <span class="mark">✿</span>
+                <span></span>
+            </div>
+
+            <div class="greeting">
+                Semoga harimu semanis dan sehangat kue ulang tahunmu 
+            </div>
+
+            <p class="message">
+                Semoga di umur 17 ini, makin banyak hal baik yang datang, makin banyak momen seru yang bisa kamu lewatin, makin banyak alasan buat senyum, dan tentunya makin sukses ke depannya. 
+            </p>
+
+            <button class="cta-button" onclick="enterWorld()">
+                <span class="button-icon">🎁</span>
+                <span>Lihat Kejutannya</span>
+            </button>
+
+            <div class="hint">Ketuk tombolnya untuk lanjut 👇</div>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const music = document.getElementById("birthdayMusic");
+        const musicStatus = document.getElementById("musicStatus");
+
+        // Mengembalikan posisi lagu yang terakhir disimpan.
+        const savedTime = sessionStorage.getItem("birthdayMusicTime");
+        if (savedTime) {
+            music.currentTime = parseFloat(savedTime);
+        }
+
+        // Simpan posisi lagu setiap 500ms.
+        setInterval(function () {
+            if (music && !music.paused) {
+                sessionStorage.setItem("birthdayMusicTime", music.currentTime);
+            }
+        }, 500);
+
+
+        /* ================= SPARKLE DI NAMA ================= */
+
+        const nameSpan = document.getElementById("nameSpan");
+
+        function sparkleAtName() {
+
+            nameSpan.classList.remove("touched");
+            void nameSpan.offsetWidth; // reflow biar animasi bisa diulang
+            nameSpan.classList.add("touched");
+
+            const rect = nameSpan.getBoundingClientRect();
+            const icons = ["✨", "💫", "🌸", "💖"];
+
+            for (let i = 0; i < 10; i++) {
+
+                const sparkle = document.createElement("span");
+                sparkle.className = "name-sparkle";
+                sparkle.textContent = icons[Math.floor(Math.random() * icons.length)];
+
+                const startX = rect.left + Math.random() * rect.width;
+                const startY = rect.top + rect.height / 2;
+
+                sparkle.style.left = startX + "px";
+                sparkle.style.top = startY + "px";
+
+                const sx = (Math.random() * 120 - 60) + "px";
+                const sy = (Math.random() * -90 - 20) + "px";
+
+                sparkle.style.setProperty("--sx", sx);
+                sparkle.style.setProperty("--sy", sy);
+
+                document.body.appendChild(sparkle);
+
+                setTimeout(function () {
+                    sparkle.remove();
+                }, 900);
+            }
+        }
+
+        nameSpan.addEventListener("click", sparkleAtName);
+        nameSpan.addEventListener("touchstart", sparkleAtName);
+
+
+        /* ================= CONFETTI ================= */
+
+        function launchConfetti() {
+
+            const colors = ["#e191a3", "#f5b8c4", "#e8b789", "#ffd3dc", "#fff1ee"];
+
+            for (let i = 0; i < 55; i++) {
+
+                const piece = document.createElement("div");
+                piece.className = "confetti-piece";
+
+                const size = Math.random() * 8 + 5;
+                piece.style.width = size + "px";
+                piece.style.height = (size * 0.4) + "px";
+                piece.style.left = Math.random() * 100 + "vw";
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (Math.random() * 1.6 + 1.4) + "s";
+                piece.style.opacity = Math.random() * 0.5 + 0.5;
+
+                document.body.appendChild(piece);
+
+                setTimeout(function () {
+                    piece.remove();
+                }, 3200);
+            }
+        }
+
+
+        // Tombol pertama ditekan -> browser mengizinkan musik dimainkan.
+        function enterWorld() {
+
+            launchConfetti();
+
+            music.volume = 0.35;
+
+            music.play()
+                .then(function () {
+                    sessionStorage.setItem("birthdayMusicStarted", "true");
+                    musicStatus.style.display = "flex";
+                })
+                .catch(function (error) {
+                    console.log("Music tidak dapat dimainkan:", error);
+                });
+
+            const card = document.querySelector(".card");
+            card.style.transition = "all .7s ease";
+            card.style.transform = "scale(.94) translateY(-16px)";
+            card.style.opacity = "0";
+
+            setTimeout(function () {
+                window.location.href = "cause.html";
+            }, 700);
+        }
+
+    </script>
+
+
+</body>
+
+</html>

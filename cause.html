@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>a little something for you 🎀</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+  :root{
+    --bg:#fff6f8;
+    --bg-deep:#ffe3ec;
+    --pink-soft:#ffcfdd;
+    --pink-mid:#ffa3bf;
+    --pink-deep:#ff7fa3;
+    --pink-hot:#ff4f81;
+    --plum:#5c3349;
+    --plum-soft:#8a5c72;
+    --cream:#fffaf6;
+    --gold:#f3c99a;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{
+    min-height:100%;
+    background:var(--bg);
+    color:var(--plum);
+    font-family:'DM Sans', sans-serif;
+    overflow-x:hidden;
+  }
+  body{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:0 24px 120px;
+  }
+  h1{ font-family:'Playfair Display', serif; }
+
+  .ambient{ position:fixed; border-radius:50%; filter:blur(90px); opacity:.6; z-index:0; pointer-events:none; }
+  .ambient-one{ width:60vw; height:60vw; top:-20vw; left:-15vw; background:radial-gradient(circle, var(--pink-soft), transparent 70%); animation: driftA 10s ease-in-out infinite; }
+  .ambient-two{ width:50vw; height:50vw; bottom:-15vw; right:-10vw; background:radial-gradient(circle, var(--bg-deep), transparent 70%); animation: driftB 12s ease-in-out infinite; }
+  @keyframes driftA{ 0%,100%{ transform:translate(0,0);} 50%{ transform:translate(20px,15px);} }
+  @keyframes driftB{ 0%,100%{ transform:translate(0,0);} 50%{ transform:translate(-15px,-20px);} }
+
+  .decor{ position:fixed; color:var(--pink-mid); opacity:.45; font-size:20px; z-index:1; pointer-events:none; animation:decor-float 6s ease-in-out infinite; }
+  .decor-one{ top:14%; left:8%; }
+  .decor-two{ top:22%; right:10%; animation-delay:1.2s; font-size:16px; }
+  .decor-three{ bottom:20%; left:12%; animation-delay:2.1s; font-size:16px; }
+  .decor-four{ bottom:30%; right:8%; animation-delay:.6s; }
+  @keyframes decor-float{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-14px) rotate(12deg); }
+  }
+
+  .particles, .floating-hearts{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .particles span, .floating-hearts span{
+    position:absolute; bottom:-10%;
+    color:var(--pink-deep); opacity:.32; font-size:16px;
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:.4; }
+    90%{ opacity:.3; }
+    100%{ transform:translateY(-115vh) translateX(var(--drift-x,20px)) rotate(180deg); opacity:0; }
+  }
+
+  /* Ribbon corner */
+  .corner-ribbon{
+    position:fixed; top:0; left:0; z-index:4; pointer-events:none;
+    font-size:34px; padding:14px; opacity:.9;
+    animation:ribbon-wiggle 3.4s ease-in-out infinite;
+  }
+  @keyframes ribbon-wiggle{ 0%,100%{ transform:rotate(-8deg);} 50%{ transform:rotate(6deg);} }
+
+  .music-status{
+    position:fixed; top:18px; right:18px; z-index:5;
+    display:flex; align-items:center; gap:7px;
+    background:var(--cream);
+    border:1px solid #ffe0ea;
+    padding:9px 16px;
+    border-radius:999px;
+    font-size:12.5px; font-weight:600;
+    color:var(--pink-deep);
+    cursor:pointer;
+    box-shadow:0 10px 24px -14px rgba(255,127,163,.55);
+    user-select:none;
+    transition:transform .15s ease;
+  }
+  .music-status:hover{ transform:translateY(-1px); }
+  .music-status .bar{ display:inline-block; width:3px; height:10px; background:var(--pink-deep); margin-right:1px; border-radius:2px; animation:bar-bounce 1s ease-in-out infinite; }
+  .music-status .bar:nth-child(2){ animation-delay:.15s; }
+  .music-status .bar:nth-child(3){ animation-delay:.3s; }
+  .music-status.paused .bar{ animation-play-state:paused; height:4px; }
+  @keyframes bar-bounce{ 0%,100%{ height:4px; } 50%{ height:12px; } }
+
+  .container{
+    position:relative; z-index:2;
+    width:100%; max-width:520px;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    padding-top:88px;
+  }
+  .intro-label{ font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--pink-deep); font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:6px; }
+  h1{ font-size:clamp(30px, 6vw, 44px); font-weight:600; font-style:italic; line-height:1.15; margin-bottom:14px;
+      background:linear-gradient(135deg, var(--pink-hot), var(--pink-mid));
+      -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .intro-text{ font-size:15.5px; color:var(--plum-soft); max-width:340px; line-height:1.6; }
+
+  .teddy-stage{ position:relative; width:200px; height:200px; margin:20px 0 6px; cursor:pointer; }
+  .teddy-shadow{
+    position:absolute; bottom:6px; left:50%; width:98px; height:16px;
+    background:rgba(92,51,73,.16); border-radius:50%;
+    transform:translateX(-50%); filter:blur(3px);
+    animation:shadow-pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes shadow-pulse{ 0%,100%{ transform:translateX(-50%) scale(1); opacity:.5;} 50%{ transform:translateX(-50%) scale(.85); opacity:.35;} }
+  .teddy{
+    position:absolute; left:50%; bottom:14px; transform:translateX(-50%);
+    width:130px; height:150px;
+    animation:teddy-breathe 2.6s ease-in-out infinite;
+    transform-origin:bottom center;
+  }
+  @keyframes teddy-breathe{ 0%,100%{ transform:translateX(-50%) scale(1); } 50%{ transform:translateX(-50%) scale(1.035); } }
+  .ear{ position:absolute; top:-14px; width:34px; height:34px; background:var(--gold); border-radius:50%; }
+  .ear::after{ content:''; position:absolute; inset:9px; background:#ffe6c9; border-radius:50%; }
+  .ear-left{ left:2px; } .ear-right{ right:2px; }
+  .bowtie{ position:absolute; top:-6px; left:50%; transform:translateX(-50%); font-size:18px; z-index:2; }
+  .teddy-head{ position:absolute; top:0; left:50%; transform:translateX(-50%); width:96px; height:88px; background:var(--gold); border-radius:50% 50% 46% 46%; }
+  .eye{ position:absolute; top:38px; width:7px; height:9px; background:var(--plum); border-radius:50%; animation:blink 4.4s ease-in-out infinite; }
+  .eye-left{ left:28px; } .eye-right{ right:28px; }
+  @keyframes blink{ 0%,92%,100%{ transform:scaleY(1); } 95%{ transform:scaleY(.1); } }
+  .blush{ position:absolute; top:50px; width:14px; height:8px; background:var(--pink-mid); border-radius:50%; opacity:.75; }
+  .blush-left{ left:16px; } .blush-right{ right:16px; }
+  .muzzle{ position:absolute; top:44px; left:50%; transform:translateX(-50%); width:40px; height:32px; background:#ffe6c9; border-radius:50%; }
+  .nose{ position:absolute; top:6px; left:50%; transform:translateX(-50%); width:10px; height:7px; background:var(--plum); border-radius:50% 50% 60% 60%; }
+  .mouth{ position:absolute; top:15px; left:50%; transform:translateX(-50%); width:12px; height:6px; border-bottom:2px solid var(--plum); border-radius:0 0 10px 10px; }
+  .teddy-body{ position:absolute; top:70px; left:50%; transform:translateX(-50%); width:82px; height:72px; background:var(--gold); border-radius:44% 44% 50% 50%; display:flex; align-items:center; justify-content:center; }
+  .teddy-body .heart{ color:var(--pink-deep); font-size:16px; animation:heart-beat 1.4s ease-in-out infinite; }
+  @keyframes heart-beat{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.22); } }
+  .arm{ position:absolute; top:80px; width:26px; height:46px; background:var(--gold); border-radius:20px; }
+  .arm-left{ left:-8px; transform-origin:top center; animation:wave 2.6s ease-in-out infinite; }
+  .arm-right{ right:-8px; transform-origin:top center; transform:rotate(14deg); }
+  @keyframes wave{ 0%,100%{ transform:rotate(-8deg); } 50%{ transform:rotate(-42deg); } }
+  .leg{ position:absolute; top:132px; width:28px; height:26px; background:var(--gold); border-radius:0 0 20px 20px; }
+  .leg-left{ left:12px; } .leg-right{ right:12px; }
+  .pop{ position:absolute; font-size:18px; color:var(--pink-deep); pointer-events:none; opacity:0; }
+
+  #reasons-container{ perspective:1200px; width:100%; max-width:380px; margin:26px 0 16px; }
+  .card{
+    position:relative;
+    background:var(--cream);
+    border:1px solid #ffe0ea;
+    border-radius:24px;
+    padding:26px 24px 30px;
+    min-height:150px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    box-shadow:0 18px 40px -18px rgba(255,127,163,.4);
+  }
+  .card::before{ content:'✦'; position:absolute; top:14px; left:18px; font-size:12px; color:var(--pink-mid); }
+  .card::after{ content:'✦'; position:absolute; bottom:14px; right:18px; font-size:12px; color:var(--pink-mid); }
+  .card-gif{ width:120px; height:120px; border-radius:16px; object-fit:cover; border:3px solid #ffe0ea; box-shadow:0 10px 24px -12px rgba(255,127,163,.5); }
+  .card p{ font-family:'Caveat', cursive; font-size:26px; line-height:1.3; color:var(--plum); font-weight:600; }
+
+  .shuffle-button{
+    font-family:'DM Sans', sans-serif; font-size:14px; font-weight:600; letter-spacing:.02em;
+    color:#fff;
+    background:linear-gradient(135deg, var(--pink-deep), var(--pink-mid));
+    border:none; padding:14px 28px; border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 12px 26px -10px rgba(255,127,163,.6);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .shuffle-button:hover{ transform:translateY(-2px); box-shadow:0 16px 30px -10px rgba(255,127,163,.7); }
+  .shuffle-button:active{ transform:translateY(0px) scale(.98); }
+
+  .dots{ display:flex; gap:8px; margin-top:16px; }
+  .dot{ width:8px; height:8px; border-radius:50%; background:var(--pink-soft); transition:all .3s ease; }
+  .dot.active{ background:var(--pink-deep); width:22px; border-radius:6px; }
+
+  .heart-burst{ position:fixed; pointer-events:none; font-size:20px; color:var(--pink-deep); z-index:9; opacity:0; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="corner-ribbon">🎀</div>
+
+  <div class="decor decor-one">♡</div>
+  <div class="decor decor-two">✦</div>
+  <div class="decor decor-three">♡</div>
+  <div class="decor decor-four">✧</div>
+
+  <div class="particles" id="particles"></div>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="teddy-stage" id="teddyStage" aria-hidden="true">
+    <div class="teddy-shadow"></div>
+    <div class="teddy" id="teddyEl">
+      <div class="bowtie">🎀</div>
+      <div class="ear ear-left"></div>
+      <div class="ear ear-right"></div>
+      <div class="teddy-head">
+        <div class="eye eye-left"></div>
+        <div class="eye eye-right"></div>
+        <div class="blush blush-left"></div>
+        <div class="blush blush-right"></div>
+        <div class="muzzle">
+          <div class="nose"></div>
+          <div class="mouth"></div>
+        </div>
+      </div>
+      <div class="teddy-body"><span class="heart">♥</span></div>
+      <div class="arm arm-left"></div>
+      <div class="arm arm-right"></div>
+      <div class="leg leg-left"></div>
+      <div class="leg leg-right"></div>
+    </div>
+  </div>
+
+  <audio id="birthdayMusic" preload="auto" loop>
+    <source src="./birthday.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="music-status paused" id="musicStatus">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    <span id="musicLabel">music</span>
+  </div>
+
+  <main class="container">
+
+    <div class="intro-label">🎀 a little something i made for you</div>
+    <h1>hi, this one's for you</h1>
+    <p class="intro-text">just a few little words, wrapped up in something soft 🎀</p>
+
+    <div id="reasons-container"></div>
+
+    <button class="shuffle-button" type="button" id="shuffleBtn">read the next one ✦</button>
+    <div class="dots" id="dots"></div>
+
+  </main>
+
+<script>
+(function(){
+  function seedGlyphs(container, count, glyphs){
+    for (var i = 0; i < count; i++){
+      var s = document.createElement('span');
+      s.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.fontSize = (12 + Math.random()*14) + 'px';
+      s.style.setProperty('--drift-x', (Math.random()*80 - 40) + 'px');
+      s.style.animationDuration = (9 + Math.random()*10) + 's';
+      s.style.animationDelay = (Math.random()*10) + 's';
+      container.appendChild(s);
+    }
+  }
+  seedGlyphs(document.getElementById('particles'), window.innerWidth < 480 ? 6 : 10, ['✦','✧']);
+  seedGlyphs(document.getElementById('floatingHearts'), window.innerWidth < 480 ? 6 : 10, ['♡','♥','🎀']);
+
+  // ===== MUSIC (persists across pages via sessionStorage, continues on last.html) =====
+  var audio = document.getElementById('birthdayMusic');
+  var musicStatus = document.getElementById('musicStatus');
+  var musicLabel = document.getElementById('musicLabel');
+  var playing = false;
+
+  var savedTime = sessionStorage.getItem('birthdayMusicTime');
+  var wasPlaying = sessionStorage.getItem('birthdayMusicPlaying') === '1';
+
+  audio.addEventListener('loadedmetadata', function(){
+    if (savedTime !== null){
+      var t = parseFloat(savedTime);
+      if (!isNaN(t) && t >= 0 && t < audio.duration) audio.currentTime = t;
+    }
+    if (wasPlaying){
+      audio.play().then(function(){
+        playing = true;
+        musicStatus.classList.remove('paused');
+        musicLabel.textContent = 'pause';
+      }).catch(function(){});
+    }
+  });
+
+  musicStatus.addEventListener('click', function(){
+    if (!playing){
+      audio.play().catch(function(){});
+      playing = true;
+      musicStatus.classList.remove('paused');
+      musicLabel.textContent = 'pause';
+    } else {
+      audio.pause();
+      playing = false;
+      musicStatus.classList.add('paused');
+      musicLabel.textContent = 'music';
+    }
+  });
+
+  setInterval(function(){
+    sessionStorage.setItem('birthdayMusicTime', audio.currentTime);
+    sessionStorage.setItem('birthdayMusicPlaying', playing ? '1' : '0');
+  }, 500);
+  window.addEventListener('pagehide', function(){
+    sessionStorage.setItem('birthdayMusicTime', audio.currentTime);
+    sessionStorage.setItem('birthdayMusicPlaying', playing ? '1' : '0');
+  });
+
+  // ===== MESSAGES =====
+  var messages = [
+    { text: "okay so hi — i made you this random little page today, no real reason, just felt like it 🎀", gif: "./gif1.gif" },
+    { text: "not gonna lie, you're one of the good ones. like genuinely.", gif: "./gif2.gif" },
+    { text: "i don't think you hear this enough, so — you're doing better than you think you are.", gif: "./gif1.gif" },
+    { text: "also, how do you always know exactly what to say? kind of unfair honestly.", gif: "./gif2.gif" },
+    { text: "anyway that's it, that's the whole point of this — just wanted you to smile for a sec ✦", gif: "./gif1.gif" }
+  ];
+
+  var idx = 0;
+  var container = document.getElementById('reasons-container');
+  var btn = document.getElementById('shuffleBtn');
+  var dotsWrap = document.getElementById('dots');
+  var teddy = document.getElementById('teddyEl');
+  var stage = document.getElementById('teddyStage');
+
+  function renderDots(){
+    dotsWrap.innerHTML = '';
+    messages.forEach(function(_, i){
+      var d = document.createElement('div');
+      d.className = 'dot' + (i === idx ? ' active' : '');
+      dotsWrap.appendChild(d);
+    });
+  }
+
+  function renderCard(i){
+    container.innerHTML =
+      '<div class="card" id="card">' +
+        '<img class="card-gif" src="' + messages[i].gif + '" alt="cute sticker">' +
+        '<p>' + messages[i].text + '</p>' +
+      '</div>';
+    renderDots();
+    updateButtonLabel();
+  }
+  renderCard(idx);
+
+  function updateButtonLabel(){
+    if (idx === messages.length - 1){
+      btn.textContent = 'lanjutkan ✦';
+    } else {
+      btn.textContent = 'read the next one ✦';
+    }
+  }
+
+  function heartBurst(){
+    for (var i = 0; i < 10; i++){
+      var h = document.createElement('div');
+      h.className = 'heart-burst';
+      h.textContent = ['💗','💕','✨','🎀','♡'][Math.floor(Math.random()*5)];
+      h.style.left = (45 + Math.random()*10) + 'vw';
+      h.style.top = (35 + Math.random()*10) + 'vh';
+      document.body.appendChild(h);
+      if (window.gsap){
+        gsap.fromTo(h,
+          { opacity: 0, scale: 0.3, y: 0 },
+          { opacity: 1, scale: 1, y: -70 - Math.random()*40, x: (Math.random()*100 - 50), duration: 0.9, delay: i*0.03, ease: 'power1.out',
+            onComplete: function(el){ return function(){ gsap.to(el, { opacity: 0, duration: 0.4, onComplete: function(){ el.remove(); } }); }; }(h)
+          });
+      } else {
+        h.remove();
+      }
+    }
+  }
+
+  function nextMessage(){
+    // last card -> go to last.html
+    if (idx === messages.length - 1){
+      sessionStorage.setItem('birthdayMusicTime', audio.currentTime);
+      sessionStorage.setItem('birthdayMusicPlaying', playing ? '1' : '0');
+      window.location.href = 'last.html';
+      return;
+    }
+
+    idx = idx + 1;
+    var card = document.getElementById('card');
+    if (window.gsap && card){
+      gsap.to(card, {
+        duration: 0.28, rotateY: 90, opacity: 0, ease: 'power1.in',
+        onComplete: function(){
+          renderCard(idx);
+          gsap.fromTo(document.getElementById('card'), { rotateY: -90, opacity: 0 }, { duration: 0.32, rotateY: 0, opacity: 1, ease: 'power1.out' });
+        }
+      });
+    } else {
+      renderCard(idx);
+    }
+    heartBurst();
+    poke();
+  }
+
+  btn.addEventListener('click', nextMessage);
+
+  function poke(){
+    if (!window.gsap) return;
+    gsap.fromTo(teddy, { rotate: 0 }, { duration: 0.5, rotate: -6, yoyo: true, repeat: 1, ease: 'sine.inOut', transformOrigin: 'bottom center' });
+    var pop = document.createElement('div');
+    pop.className = 'pop';
+    pop.textContent = ['✦','♡','✧','🎀'][Math.floor(Math.random()*4)];
+    pop.style.left = (60 + Math.random()*70) + 'px';
+    pop.style.top = (30 + Math.random()*30) + 'px';
+    stage.appendChild(pop);
+    gsap.fromTo(pop, { y: 0, opacity: 0, scale: 0.4 }, {
+      duration: 1, y: -46, opacity: 1, scale: 1, ease: 'power1.out',
+      onComplete: function(){
+        gsap.to(pop, { duration: 0.3, opacity: 0, onComplete: function(){ pop.remove(); } });
+      }
+    });
+  }
+  stage.addEventListener('click', poke);
+
+  if (window.gsap){
+    gsap.from(['.intro-label','h1','.intro-text'], { duration: 0.7, y: 16, opacity: 0, stagger: 0.08, ease: 'power2.out' });
+    gsap.from(stage, { duration: 0.8, delay: 0.15, scale: 0.7, opacity: 0, ease: 'back.out(1.6)' });
+    gsap.from('#reasons-container', { duration: 0.7, delay: 0.35, y: 16, opacity: 0, ease: 'power2.out' });
+    gsap.from([btn, '#dots'], { duration: 0.6, delay: 0.5, y: 10, opacity: 0, stagger: 0.06, ease: 'power2.out' });
+  }
+})();
+</script>
+
+</body>
+</html>
